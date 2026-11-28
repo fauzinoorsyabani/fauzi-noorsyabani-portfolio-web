@@ -18,6 +18,8 @@ import {
   X,
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { CreatorCoverflow } from "@/components/CreatorCoverflow";
 import {
   creatorBrands,
   creatorProfile,
@@ -74,6 +76,12 @@ function useActivityHeatmap() {
 
 export default function Creator() {
   const [, navigate] = useLocation();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   // Inline hover preview card for intro links
   const [hoveredIntroKey, setHoveredIntroKey] = useState<string | null>(null);
@@ -252,27 +260,73 @@ export default function Creator() {
 
   return (
     <div className="min-h-dvh bg-[#FFFFFF] text-[#0A0A0A] antialiased selection:bg-[#ff6308]/15 selection:text-[#0A0A0A]">
-      {/* Top Bar to switch between Engineering Dossier & Creator Portfolio */}
-      <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-2 px-5 pt-5 text-[13px] text-[#0A0A0A]/65 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#f2f1ef] px-3 py-1.5 font-medium text-[#0A0A0A] transition-colors hover:bg-[#e5e4e0]"
+      {/* Scroll Progress Hairline Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 right-0 left-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#ff6308] via-[#0A0A0A] to-[#ff6308]"
+      />
+
+      {/* Sticky Floating Pill Navigation (Matches main portfolio pill nav aesthetic) */}
+      <div className="sticky top-4 z-40 mx-auto max-w-[960px] px-4 sm:px-6">
+        <nav
+          aria-label="Creator navigation"
+          className="mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/90 px-2 py-1.5 text-[12.5px] shadow-[0_8px_28px_-8px_rgba(0,0,0,0.12)] backdrop-blur-md no-scrollbar sm:gap-1.5 sm:px-2.5"
         >
-          <ArrowLeft className="size-3.5" />
-          Main AI &amp; Data Portfolio
-        </Link>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#28c840]/12 px-2.5 py-1 text-[12px] font-medium text-[#1a7f2b]">
-            <span className="size-1.5 rounded-full bg-[#28c840]" />
-            Available for Content Creator (Part-Time · Remote)
-          </span>
-        </div>
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f2f1ef] px-3 py-1.5 font-medium text-[#0A0A0A] transition-colors hover:bg-[#e5e4e0]"
+          >
+            <ArrowLeft className="size-3.5" />
+            <span className="hidden sm:inline">Main Portfolio</span>
+            <span className="sm:hidden">Main</span>
+          </Link>
+          <a
+            href="#showcase-3d"
+            className="shrink-0 rounded-full px-3 py-1.5 font-medium text-[#0A0A0A]/70 transition-colors hover:bg-black/5 hover:text-[#0A0A0A]"
+          >
+            3D Showcase
+          </a>
+          <a
+            href="#work"
+            className="shrink-0 rounded-full px-3 py-1.5 font-medium text-[#0A0A0A]/70 transition-colors hover:bg-black/5 hover:text-[#0A0A0A]"
+          >
+            Brands
+          </a>
+          <a
+            href="#directory"
+            className="shrink-0 rounded-full px-3 py-1.5 font-medium text-[#0A0A0A]/70 transition-colors hover:bg-black/5 hover:text-[#0A0A0A]"
+          >
+            Archive
+          </a>
+          <a
+            href="#speaking"
+            className="shrink-0 rounded-full px-3 py-1.5 font-medium text-[#0A0A0A]/70 transition-colors hover:bg-black/5 hover:text-[#0A0A0A]"
+          >
+            Highlights
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setDockOpen(true);
+              setDockStep("intro");
+            }}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#0A0A0A] px-3.5 py-1.5 font-medium text-white transition-transform hover:bg-[#ff6308] active:scale-95"
+          >
+            Contact
+            <ArrowUpRight className="size-3.5" />
+          </button>
+        </nav>
       </div>
 
       {/* Main Container matching Faiz Intifada's exact 600px center + 960px breakout + full-bleed track anatomy */}
-      <main className="pt-8 pb-32 sm:pt-16 sm:pb-40 lg:pt-20">
-        {/* 1. HEADER & INTRO (600px column) */}
-        <div className="mx-auto max-w-[600px] px-5 sm:px-0">
+      <main className="pt-8 pb-32 sm:pt-14 sm:pb-40 lg:pt-16">
+        {/* 1. HEADER & INTRO (600px column with staggered Framer Motion entrance) */}
+        <motion.div
+          initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-[600px] px-5 sm:px-0"
+        >
           <header className="relative z-10 flex items-center gap-3.5 sm:gap-4">
             <button
               type="button"
@@ -492,10 +546,41 @@ export default function Creator() {
               </div>
             ) : null}
           </div>
-        </div>
+        </motion.div>
+
+        {/* 1.5 INTERACTIVE 3D COVERFLOW STAGE (Like CertificateCoverflow + 3D Tilt Glare + Auto-Play) */}
+        <motion.section
+          id="showcase-3d"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-16 scroll-mt-24 sm:mt-24"
+        >
+          <div className="mx-auto max-w-[600px] px-5 sm:px-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-[14px] text-[#0A0A0A]/65">
+                Interactive 3D Campaign Spotlight
+              </h2>
+              <span className="text-[12px] text-[#0A0A0A]/50">
+                Swipe, drag, hover to tilt &amp; pause
+              </span>
+            </div>
+          </div>
+          <div className="mt-3 px-2 sm:px-6">
+            <CreatorCoverflow items={creatorBrands} />
+          </div>
+        </motion.section>
 
         {/* 2. SELECTED WORK / BRAND COLLABORATIONS CAROUSEL (Auto-sliding right-to-left, pauses on hover) */}
-        <section id="work" className="mt-16 scroll-mt-6 sm:mt-24">
+        <motion.section
+          id="work"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-16 scroll-mt-24 sm:mt-24"
+        >
           <div className="mx-auto flex max-w-[600px] items-center justify-between px-5 sm:px-0">
             <h2 className="text-[14px] text-[#0A0A0A]/65">
               Selected brand collaborations (click to view videos)
@@ -575,10 +660,17 @@ export default function Creator() {
               ))}
             </ul>
           </div>
-        </section>
+        </motion.section>
 
         {/* 3. COLLABORATION DIRECTORY (Clean Per-Partnership Index — Click to open dedicated page with all videos) */}
-        <section id="directory" className="mx-auto mt-16 max-w-[600px] scroll-mt-6 px-5 sm:mt-24 sm:px-0">
+        <motion.section
+          id="directory"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-16 max-w-[600px] scroll-mt-24 px-5 sm:mt-24 sm:px-0"
+        >
           <div className="flex items-center justify-between">
             <h2 className="text-[14px] text-[#0A0A0A]/65">
               Campaign archive by brand partnership
@@ -631,10 +723,17 @@ export default function Creator() {
               </li>
             ))}
           </ul>
-        </section>
+        </motion.section>
 
         {/* 4. SPEAKING, WORKSHOPS & CAMPAIGN MILESTONES (Faiz Polaroid Stack + Synchronized Hover List) */}
-        <section id="speaking" className="mt-20 scroll-mt-6 sm:mt-28">
+        <motion.section
+          id="speaking"
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-20 scroll-mt-24 sm:mt-28"
+        >
           <div className="mx-auto flex max-w-[600px] items-center justify-between px-5 sm:px-0">
             <h2 className="text-[14px] text-[#0A0A0A]/65">
               Campaign milestones, speaking &amp; awards
@@ -751,7 +850,7 @@ export default function Creator() {
               })}
             </ul>
           </div>
-        </section>
+        </motion.section>
 
         {/* 5. WHY TEHC HOUSE / KIND WORDS (Faiz "Kind words" blur-transition quote slider) */}
         <section className="mx-auto mt-16 max-w-[600px] px-5 sm:mt-24 sm:px-0">
