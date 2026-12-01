@@ -1,0 +1,33 @@
+# Dependencies & build output (rebuilt on Vercel)
+node_modules
+**/node_modules
+.pnpm-store
+dist
+build
+
+# Local state, VCS, env, and agent files
+.git
+.vercel
+.env
+.env*
+.manus-logs
+.agents
+scratch
+tmp
+temp
+
+# Large local archives and CV tooling (exceeds 100 MB Vercel limit)
+doc-fauzi
+career-ops
+
+# Root scratch artifacts
+/*.txt
+/*.ics
+/maganghub_response.html
+/penyelenggara_page.html
+/all_*.json
+/categorized_vacancies.json
+/gov_it_jobs_curated.json
+/kemen_*.json
+/kemenkeu_deep_dive.json
+/page1_vacancies.json
