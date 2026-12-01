@@ -270,7 +270,7 @@ export default function Creator() {
       <div className="sticky top-4 z-40 mx-auto max-w-[960px] px-4 sm:px-6">
         <nav
           aria-label="Creator navigation"
-          className="mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/90 px-2 py-1.5 text-[12.5px] shadow-[0_8px_28px_-8px_rgba(0,0,0,0.12)] backdrop-blur-md no-scrollbar sm:gap-1.5 sm:px-2.5"
+          className="apple-glass-pill mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full px-2 py-1.5 text-[12.5px] no-scrollbar sm:gap-1.5 sm:px-2.5"
         >
           <Link
             href="/"

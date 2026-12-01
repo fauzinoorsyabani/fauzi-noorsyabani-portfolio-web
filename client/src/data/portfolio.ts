@@ -40,41 +40,41 @@ export const links = {
 
 export const person = {
   name: "Fauzi Noorsyabani",
-  role: "Data Analyst | Data Engineer | AI Specialist",
+  role: "Full-Stack, Data & AI Engineer",
   headline:
-    "Data Analyst, Data Engineer & AI Specialist turning complex datasets into dimensional data warehouses, automated ETL pipelines, executive BI dashboards, and intelligent web applications — helping teams move from raw data to clear, reliable decisions.",
+    "Full-Stack, Data & AI Engineer building digital products end-to-end — from crafted interfaces and resilient backend APIs to data pipelines, analytics, and applied AI systems built for real-world use.",
   education: "Information Systems @ Universitas Siliwangi",
-  location: "Tasikmalaya, Indonesia",
+  location: "Jakarta, Indonesia",
   email: "fauzinoorsyabani05@gmail.com",
   availability: "Open to Work",
   about:
-    "Information Systems graduate from Universitas Siliwangi (GPA 3.89/4.00, Cum Laude) with a core specialization in Data & AI, backed by 20+ completed projects and case studies since 2023. Strong analytical and quantitative foundation with hands-on experience as a Data Analyst and Data Engineer, proficient in SQL (PostgreSQL, MySQL), Python, Microsoft Excel, and Business Intelligence dashboards. Certified Microsoft Office Specialist (Excel), BNSP ICT Project Manager, and former Google Student Ambassador Campus Lead — detail-oriented, adaptable, and effective both independently and in collaborative teams.",
+    "Information Systems graduate from Universitas Siliwangi (GPA 3.89/4.00, Cum Laude) with 20+ completed projects and production case studies since 2023. Comfortable stepping in across the modern stack — as a Full-Stack, Frontend/Design, Backend, AI, or Data Engineer — uniting React/TypeScript UI craft, Express/FastAPI/Laravel APIs, SQL data warehousing, and ML/LLM workflows.",
   shortBio:
-    "Turning complex data into clear decisions through SQL, Python, dimensional data warehousing, and executive BI dashboards.",
+    "Building complete software and data products — from interactive interfaces and scalable APIs to data pipelines and applied AI.",
 } as const;
 
 export const focusAreas = [
   {
-    label: "Data Analytics & BI",
-    detail: "Architecting dimensional star-schema warehouses, automated ETL pipelines, and executive dashboards for institutional decision-making.",
+    label: "Frontend & Product Engineering",
+    detail: "Crafting responsive interfaces, motion-rich UX, and full-stack user flows with React, Next.js, TypeScript, and Tailwind CSS.",
     index: "01",
   },
   {
-    label: "Full-Stack AI Engineering",
-    detail: "Building production web applications with React, TypeScript, Laravel, and FastAPI that scale smoothly with integrated ML & LLM capabilities.",
+    label: "Backend, Data & AI Systems",
+    detail: "Designing REST/tRPC APIs, relational schemas, star-schema data warehouses, automated ETL pipelines, and applied ML/LLM workflows.",
     index: "02",
   },
   {
-    label: "Technical Leadership & Outreach",
-    detail: "Advancing responsible AI adoption as Campus Lead for the Google Student Ambassador Program and mentoring student developer communities.",
+    label: "Execution & Tech Leadership",
+    detail: "Driving reliable delivery as a certified BNSP ICT Project Manager and advancing AI adoption across 1,000+ student developers.",
     index: "03",
   },
 ] as const;
 
 export const facts = [
-  ["Location", "Tasikmalaya, Indonesia"],
+  ["Location", "Jakarta, Indonesia"],
   ["Education", "Information Systems, Universitas Siliwangi (GPA 3.89, Cum Laude)"],
-  ["Core Specialization", "Applied AI, LLM Integration, Data Warehousing, Full-Stack Web"],
+  ["Core Specialization", "Full-Stack & Frontend, Backend & APIs, Applied AI & ML, Data Engineering & BI"],
   ["Status", "Open to full-time roles & high-impact projects"],
 ] as const;
 

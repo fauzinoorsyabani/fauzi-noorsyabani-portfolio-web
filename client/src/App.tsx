@@ -8,6 +8,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import Home from "./pages/Home";
 import Creator from "./pages/Creator";
 import CreatorDetail from "./pages/CreatorDetail";
+import { CursorAmbientAura } from "./components/CursorAmbientAura";
 
 
 function Router() {
@@ -39,6 +40,7 @@ function App() {
       >
         <LanguageProvider>
           <TooltipProvider>
+            <CursorAmbientAura />
             <Toaster />
             <Router />
           </TooltipProvider>

@@ -175,14 +175,14 @@ function PendingAction({
 
 function SignalStream({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   const signals = [
+    "FULL-STACK WEB & DESIGN ENGINEERING",
+    "REACT, TYPESCRIPT & INTERACTIVE UI MOTION",
+    "SCALABLE BACKEND APIS & CRYPTOGRAPHIC AUTH",
     "DATA WAREHOUSE & STAR SCHEMA ARCHITECTURE",
-    "DATA SCIENCE & PREDICTIVE ANALYTICS",
-    "MACHINE LEARNING & SEISMIC RISK PREDICTION",
-    "LLM INTEGRATION & RAG PIPELINE ORCHESTRATION",
-    "BUSINESS INTELLIGENCE & LOOKER STUDIO",
+    "APPLIED ML & LLM WORKFLOW ORCHESTRATION",
+    "BUSINESS INTELLIGENCE & ETL PIPELINES",
+    "CLOUD INFRASTRUCTURE, DOCKER & CI/CD",
     "BNSP CERTIFIED ICT PROJECT MANAGER",
-    "FULL STACK AI & DATA ENGINEERING",
-    "ETL / ELT PIPELINES & DECISION SUPPORT SYSTEMS",
   ];
   const track = [...signals, ...signals];
   return (
@@ -589,24 +589,38 @@ function DocumentationShowcase({
 
 const heroRoles = [
   {
-    title: "Data Engineer",
+    title: "Full-Stack Engineer",
     sub: {
-      en: "Data Pipelines, Warehousing & Modeling",
-      id: "Pipeline Data, Warehouse & Pemodelan Data",
+      en: "End-to-End Web Products, APIs & Systems",
+      id: "Produk Web End-to-End, API & Sistem",
     },
   },
   {
-    title: "Data Analyst",
+    title: "Frontend & Design Engineer",
     sub: {
-      en: "Analytics & Business Intelligence",
-      id: "Analitik Data & Kecerdasan Bisnis",
+      en: "Interactive UI, Motion & Design Systems",
+      id: "Antarmuka Interaktif, Motion & Design System",
     },
   },
   {
-    title: "Full Stack AI Engineer",
+    title: "Backend & Systems Engineer",
     sub: {
-      en: "Applied AI & Modern Web Architecture",
-      id: "Sistem AI Terapan & Arsitektur Web",
+      en: "Scalable APIs, Auth & Cloud Databases",
+      id: "API Terukur, Keamanan & Basis Data Cloud",
+    },
+  },
+  {
+    title: "AI & ML Engineer",
+    sub: {
+      en: "LLM Workflows, Predictive Models & Automation",
+      id: "Integrasi LLM, Model Prediktif & Otomasi",
+    },
+  },
+  {
+    title: "Data Engineer & Analyst",
+    sub: {
+      en: "Data Warehouses, ETL Pipelines & BI Dashboards",
+      id: "Data Warehouse, Pipeline ETL & Dashboard BI",
     },
   },
   {
@@ -617,6 +631,134 @@ const heroRoles = [
     },
   },
 ] as const;
+
+const heroPortraitSlides = [
+  {
+    src: assetUrls.heroPhoto,
+    alt: "Fauzi Noorsyabani at Google Indonesia",
+    tag: "01 · Google Campus Lead",
+  },
+  {
+    src: assetUrls.profilePhotoDark,
+    alt: "Portrait of Fauzi Noorsyabani — Editorial Studio",
+    tag: "02 · Systems & AI Builder",
+  },
+  {
+    src: assetUrls.aboutPhoto,
+    alt: "Formal Executive Portrait of Fauzi Noorsyabani",
+    tag: "03 · Jakarta, Indonesia",
+  },
+] as const;
+
+function HeroPortraitShowcase({
+  prefersReducedMotion,
+}: {
+  prefersReducedMotion: boolean;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion || isPaused) return;
+    const interval = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % heroPortraitSlides.length);
+    }, 3800);
+    return () => window.clearInterval(interval);
+  }, [prefersReducedMotion, isPaused]);
+
+  const handleAdvance = () => {
+    setActiveIndex((prev) => (prev + 1) % heroPortraitSlides.length);
+  };
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
+      <div
+        className="hero-frame absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 h-full w-full rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-800/50"
+        aria-hidden="true"
+      />
+      <div
+        onClick={handleAdvance}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleAdvance();
+          }
+        }}
+        aria-label={`Portrait slideshow (${activeIndex + 1} of ${heroPortraitSlides.length}). Click to view next photo.`}
+        className="hero-portrait group relative z-10 h-[270px] w-[220px] sm:h-[335px] sm:w-[270px] lg:h-[400px] lg:w-[325px] cursor-pointer overflow-hidden rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 shadow-lg shadow-neutral-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white"
+      >
+        {heroPortraitSlides.map((slide, idx) => {
+          const isCurrent = idx === activeIndex;
+          return (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fetchPriority={idx === 0 ? "high" : "auto"}
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+              aria-hidden={!isCurrent}
+              className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-out ${
+                isCurrent
+                  ? "opacity-100 scale-100 z-[2]"
+                  : "opacity-0 scale-[1.035] z-[1] pointer-events-none"
+              }`}
+            />
+          );
+        })}
+
+        {/* Subtle bottom scrim so glass pill stays legible across all 3 photos */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-20 bg-gradient-to-t from-black/55 via-black/20 to-transparent"
+        />
+
+        {/* Top-right discipline stamp */}
+        <div className="hero-artifact pointer-events-none absolute right-2.5 top-2.5 z-[4] rounded-md border border-white/25 bg-black/60 px-2.5 py-1 mono-type text-[0.55rem] font-bold uppercase tracking-[0.12em] text-white shadow-sm backdrop-blur-xl dark:bg-black/70">
+          Full-Stack · Data · AI
+        </div>
+
+        {/* Bottom liquid glass portrait indicator */}
+        <div
+          className="absolute bottom-2.5 inset-x-2.5 z-[4] flex items-center justify-between rounded-full border border-white/25 bg-black/60 px-3 py-1.5 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_8px_20px_rgba(0,0,0,0.28)] backdrop-blur-xl dark:bg-black/70"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <span className="mono-type truncate text-[0.52rem] font-semibold uppercase tracking-[0.08em] text-white/95">
+            {heroPortraitSlides[activeIndex].tag}
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0 pl-2" role="tablist" aria-label="Choose portrait">
+            {heroPortraitSlides.map((slide, idx) => {
+              const selected = idx === activeIndex;
+              return (
+                <button
+                  key={slide.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-label={`Show portrait ${idx + 1}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    selected
+                      ? "w-4 bg-white"
+                      : "w-1.5 bg-white/45 hover:bg-white/80"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function HeroRoleTicker({
   language,
@@ -921,7 +1063,7 @@ export default function Home() {
           {/* Desktop Nav Links in pill container with active background pill moving only on click/scroll */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-1 rounded-full bg-neutral-900/[0.04] p-1 dark:bg-white/[0.08] lg:flex border border-neutral-900/[0.05] dark:border-white/10 backdrop-blur-md"
+            className="hidden items-center gap-1 rounded-full bg-white/30 p-1 dark:bg-white/[0.06] lg:flex border border-white/60 dark:border-white/12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.72)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] backdrop-blur-xl"
           >
             {navItems.map(([label, id]) => {
               const isActive = activeSection === id;
@@ -931,7 +1073,7 @@ export default function Home() {
                   onClick={() => scrollTo(id)}
                   type="button"
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.08em] uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
+                  className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.08em] uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
                     isActive
                       ? "text-white dark:text-neutral-950"
                       : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
@@ -1075,7 +1217,7 @@ export default function Home() {
             heroReady && !prefersReducedMotion ? "motion-ready" : ""
           }`}
         >
-          <div className="absolute inset-0 data-grid opacity-50 pointer-events-none" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 hero-grid-surface" aria-hidden="true" />
           {/* Luminous dynamic ambient gradients — visible depth in both light and dark modes */}
           <div className="hero-ambient-glow pointer-events-none absolute -right-20 top-16 h-[42rem] w-[42rem] rounded-full blur-3xl opacity-80" aria-hidden="true" />
           <div className="pointer-events-none absolute -left-28 top-32 h-[34rem] w-[34rem] rounded-full bg-gradient-to-tr from-sky-200/35 via-indigo-100/30 to-transparent blur-3xl opacity-60 hero-aura" aria-hidden="true" />
@@ -1180,22 +1322,7 @@ export default function Home() {
               {!prefersReducedMotion ? (
                 <SignalOrbit className="hero-orbit absolute -right-6 top-1/2 z-0 hidden h-[26rem] w-[26rem] -translate-y-1/2 lg:block opacity-40" />
               ) : null}
-              <div className="relative">
-                <div
-                  className="hero-frame absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 h-full w-full rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-800/50"
-                  aria-hidden="true"
-                />
-                <img
-                  src={assetUrls.heroPhoto}
-                  alt="Portrait of Fauzi Noorsyabani"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="hero-portrait relative z-10 h-[270px] w-[220px] sm:h-[335px] sm:w-[270px] lg:h-[400px] lg:w-[325px] rounded-2xl border border-neutral-300 dark:border-neutral-700 object-cover object-top shadow-lg shadow-neutral-900/10"
-                />
-                <div className="hero-artifact absolute right-2.5 top-2.5 z-20 rounded-md border border-neutral-300 dark:border-neutral-700 bg-white/95 dark:bg-neutral-900/95 px-2.5 py-1 mono-type text-[0.58rem] font-bold uppercase tracking-[0.12em] text-neutral-900 dark:text-neutral-100 shadow-sm backdrop-blur-md">
-                  Data & AI · 2026
-                </div>
-              </div>
+              <HeroPortraitShowcase prefersReducedMotion={prefersReducedMotion} />
             </div>
           </div>
         </section>
@@ -1203,7 +1330,7 @@ export default function Home() {
         {/* Core Capabilities Marquee Strip — Enclosed Box with Crisp Top & Bottom Borders */}
         {!prefersReducedMotion ? (
           <aside
-            aria-label="Core Data & AI Capabilities Ticker"
+            aria-label="Core Software, Data & AI Capabilities Ticker"
             className="w-full border-y border-neutral-400 bg-neutral-100/90 py-3.5 shadow-2xs backdrop-blur-md dark:border-neutral-700 dark:bg-neutral-900/90"
           >
             <SignalStream tone="dark" className="w-full" />
@@ -1211,8 +1338,9 @@ export default function Home() {
         ) : null}
 
         {/* Section 01: About */}
-        <section id="about" className="scroll-mt-28 bg-neutral-50/50 dark:bg-neutral-950 border-b border-neutral-300 dark:border-neutral-800 px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28 text-neutral-950 dark:text-neutral-50">
-          <div className="mx-auto max-w-4xl lg:max-w-[1000px] reveal">
+        <section id="about" className="scroll-mt-28 relative overflow-hidden bg-neutral-50/50 dark:bg-neutral-950 border-b border-neutral-300 dark:border-neutral-800 px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28 text-neutral-950 dark:text-neutral-50">
+          <div className="pointer-events-none absolute inset-0 section-grid-surface" aria-hidden="true" />
+          <div className="relative z-10 mx-auto max-w-4xl lg:max-w-[1000px] reveal">
             <SectionHeading
               index="01"
               kicker={t.about.kicker}
@@ -2015,6 +2143,7 @@ export default function Home() {
           id="contact"
           className="scroll-mt-28 relative overflow-hidden bg-white dark:bg-neutral-950 px-4 pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 text-neutral-950 dark:text-neutral-50 border-t border-neutral-200 dark:border-neutral-800"
         >
+          <div className="pointer-events-none absolute inset-0 section-grid-surface" aria-hidden="true" />
           {/* Giant watermark typography in background — Gede Arya inspired */}
           <div
             className="pointer-events-none absolute inset-0 flex flex-col justify-between items-center select-none overflow-hidden z-0 py-4 sm:py-6 lg:py-8"
