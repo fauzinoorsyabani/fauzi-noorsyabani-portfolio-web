@@ -637,16 +637,37 @@ const heroPortraitSlides = [
     src: assetUrls.heroPhoto,
     alt: "Fauzi Noorsyabani at Google Indonesia",
     tag: "01 · Google Campus Lead",
+    pos: "50% 10%",
+  },
+  {
+    src: assetUrls.heroGoogleWall,
+    alt: "Fauzi Noorsyabani pointing at Google flower installation",
+    tag: "02 · Google Indonesia",
+    pos: "50% 52%",
+  },
+  {
+    src: assetUrls.heroDdc,
+    alt: "Fauzi Noorsyabani at Dicoding Developer Conference",
+    tag: "03 · Dicoding Conference",
+    pos: "50% 56%",
+  },
+  {
+    src: assetUrls.heroGsaAward,
+    alt: "Fauzi Noorsyabani with Google Student Ambassador AI adoption award plaque",
+    tag: "04 · GSA Graduation Award",
+    pos: "50% 62%",
   },
   {
     src: assetUrls.profilePhotoDark,
     alt: "Portrait of Fauzi Noorsyabani — Editorial Studio",
-    tag: "02 · Systems & AI Builder",
+    tag: "05 · Systems & AI Builder",
+    pos: "50% 10%",
   },
   {
     src: assetUrls.aboutPhoto,
     alt: "Formal Executive Portrait of Fauzi Noorsyabani",
-    tag: "03 · Jakarta, Indonesia",
+    tag: "06 · Jakarta, Indonesia",
+    pos: "50% 10%",
   },
 ] as const;
 
@@ -706,7 +727,8 @@ function HeroPortraitShowcase({
               loading={idx === 0 ? "eager" : "lazy"}
               decoding="async"
               aria-hidden={!isCurrent}
-              className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-out ${
+              style={{ objectPosition: slide.pos }}
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
                 isCurrent
                   ? "opacity-100 scale-100 z-[2]"
                   : "opacity-0 scale-[1.035] z-[1] pointer-events-none"
@@ -747,7 +769,7 @@ function HeroPortraitShowcase({
                   onClick={() => setActiveIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     selected
-                      ? "w-4 bg-white"
+                      ? "w-3.5 bg-white"
                       : "w-1.5 bg-white/45 hover:bg-white/80"
                   }`}
                 />
